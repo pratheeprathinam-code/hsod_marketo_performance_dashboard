@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>High School Marketo Campaign Performance</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f5f7fb;
+}
+
+header {
+  background: #1f3c88;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.container {
+  padding: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.card h3 {
+  margin: 0;
+  color: #555;
+}
+
+.card p {
+  font-size: 24px;
+  margin: 10px 0 0;
+  font-weight: bold;
+  color: #1f3c88;
+}
+
+.chart-container {
+  background: white;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+High School Marketo Campaign Performance
+</header>
+
+<div class="container">
+
+<!-- KPI Cards -->
+<div class="grid">
+  <div class="card">
+    <h3>Total Audience</h3>
+    <p>12,134</p>
+  </div>
+
+  <div class="card">
+    <h3>SMS Reachable</h3>
+    <p>6,768</p>
+  </div>
+
+  <div class="card">
+    <h3>Email Reachable</h3>
+    <p>12,128</p>
+  </div>
+
+  <div class="card">
+    <h3>Remaining SMS</h3>
+    <p>2,810</p>
+  </div>
+</div>
+
+<!-- Email Performance -->
+<div class="chart-container">
+  <h2>Email Performance</h2>
+  <canvas id="emailChart"></canvas>
+</div>
+
+<!-- SMS Performance -->
+<div class="chart-container">
+  <h2>SMS Performance by Region</h2>
+  <canvas id="smsChart"></canvas>
+</div>
+
+<!-- Cost Breakdown -->
+<div class="chart-container">
+  <h2>Cost Breakdown</h2>
+  <canvas id="costChart"></canvas>
+</div>
+
+</div>
+
+<script>
+
+// Email Chart
+new Chart(document.getElementById('emailChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Sent', 'Delivered', 'Opened', 'CTA Clicks'],
+    datasets: [{
+      label: 'Email Metrics',
+      data: [12134, 12128, 3389, 29],
+      backgroundColor: ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e']
+    }]
+  }
+});
+
+// SMS Chart
+new Chart(document.getElementById('smsChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Adelaide', 'Sydney & Canberra', 'Melbourne'],
+    datasets: [
+      {
+        label: 'Sent',
+        data: [529, 1692, 1789],
+        backgroundColor: '#4e73df'
+      },
+      {
+        label: 'Delivered',
+        data: [453, 1061, 1457],
+        backgroundColor: '#1cc88a'
+      },
+      {
+        label: 'Clicks',
+        data: [20, 18, 19],
+        backgroundColor: '#f6c23e'
+      }
+    ]
+  }
+});
+
+// Cost Chart
+new Chart(document.getElementById('costChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['SMS Cost', 'Remaining Target', 'Retarget Region'],
+    datasets: [{
+      data: [130, 90, 130],
+      backgroundColor: ['#4e73df', '#36b9cc', '#1cc88a']
+    }]
+  }
+});
+
+</script>
+
+</body>
+</html>
